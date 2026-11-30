@@ -1,0 +1,15 @@
+services:
+  app:
+    build: ../app
+    container_name: notas_app
+    restart: unless-stopped
+    ports:
+      - "${NODE_IP}:3000:3000"
+    environment:
+      NODE_NAME: ${NODE_NAME}
+      MONGO_URI: ${MONGO_URI}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
