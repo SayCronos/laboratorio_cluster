@@ -1,0 +1,3 @@
+MONGO_USER=admin_notas
+MONGO_PASS=contraseña
+MONGO_DB=notas_db
